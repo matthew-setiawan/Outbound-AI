@@ -105,6 +105,36 @@ const testimonials = [
   },
 ];
 
+const pricingTiers = [
+  {
+    name: "Starter",
+    price: "$99",
+    period: "/mo",
+    description: "Perfect for testing or small teams",
+    features: ["100 contacts/month", "Email + WhatsApp", "Basic analytics", "Community support"],
+    cta: "Start free",
+    highlighted: false,
+  },
+  {
+    name: "Pro",
+    price: "$299",
+    period: "/mo",
+    description: "For growing teams scaling fast",
+    features: ["Unlimited contacts", "Email + WhatsApp + LinkedIn", "Advanced analytics", "API access", "Priority support"],
+    cta: "Start free",
+    highlighted: true,
+  },
+  {
+    name: "Enterprise",
+    price: "Custom",
+    period: "",
+    description: "For enterprises with custom needs",
+    features: ["Everything in Pro", "Custom integrations", "Dedicated support", "99.9% SLA", "White-label options"],
+    cta: "Talk to sales",
+    highlighted: false,
+  },
+];
+
 export default function LandingPage() {
   const [activeUseCase, setActiveUseCase] = useState("consulting");
   const current = useCases.find(u => u.id === activeUseCase);
@@ -127,7 +157,7 @@ export default function LandingPage() {
           </div>
 
           <div style={{ display: "flex", gap: 32 }}>
-            {[["How it works", "#how"], ["Use cases", "#cases"], ["Pricing", "/pricing"], ["FAQ", "#faq"]].map(([l, h]) => (
+            {[["How it works", "#how"], ["Use cases", "#cases"], ["Pricing", "#pricing"], ["FAQ", "#faq"]].map(([l, h]) => (
               <a key={l} href={h} style={{ fontSize: 14, color: "var(--ink-soft)", textDecoration: "none", fontWeight: 500 }}>{l}</a>
             ))}
           </div>
@@ -375,6 +405,44 @@ export default function LandingPage() {
             </a>
           </div>
           <p style={{ marginTop: 24, fontSize: 13, opacity: 0.6 }}>No credit card required. 14-day free trial.</p>
+        </div>
+      </section>
+
+      {/* ── Pricing ── */}
+      <section id="pricing" style={{ padding: "100px 24px 120px", background: "var(--card)", borderBottom: "1px solid var(--border)" }}>
+        <div style={{ maxWidth: 900, margin: "0 auto", textAlign: "center", marginBottom: 80 }}>
+          <div className="section-label" style={{ marginBottom: 14 }}>Pricing</div>
+          <h2 className="serif" style={{ fontSize: "clamp(36px, 5vw, 52px)", lineHeight: 1.08, letterSpacing: "-0.03em", marginBottom: 32, fontWeight: 600 }}>
+            Pricing for <span style={{ color: "var(--teal)" }}>every scale</span>
+          </h2>
+          <p style={{ fontSize: 18, color: "var(--ink-soft)", maxWidth: 600, margin: "0 auto", lineHeight: 1.75 }}>
+            Simple, transparent pricing. Start free, upgrade as you grow.
+          </p>
+        </div>
+
+        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 32 }}>
+            {pricingTiers.map((tier, i) => (
+              <div key={tier.name} className="card" style={{ padding: 48, position: "relative", borderColor: tier.highlighted ? "var(--teal)" : "var(--border)", borderWidth: tier.highlighted ? "2px" : "1px", background: tier.highlighted ? "rgba(0, 168, 150, 0.02)" : "var(--card)" }}>
+                {tier.highlighted && <div style={{ position: "absolute", top: -12, left: 24, background: "var(--teal)", color: "white", padding: "4px 12px", borderRadius: 20, fontSize: 11, fontWeight: 700, textTransform: "uppercase" }}>Most popular</div>}
+                <h3 className="serif" style={{ fontSize: 28, fontWeight: 600, marginBottom: 12 }}>{tier.name}</h3>
+                <p style={{ fontSize: 13, color: "var(--ink-soft)", marginBottom: 32 }}>{tier.description}</p>
+                <div style={{ display: "flex", alignItems: "baseline", gap: 4, marginBottom: 32, paddingBottom: 32, borderBottom: "1px solid var(--border)" }}>
+                  <span className="serif" style={{ fontSize: 48, fontWeight: 600 }}>{tier.price}</span>
+                  <span style={{ fontSize: 14, color: "var(--ink-soft)" }}>{tier.period}</span>
+                </div>
+                <div style={{ marginBottom: 32 }}>
+                  {tier.features.map((feature) => (
+                    <div key={feature} style={{ display: "flex", gap: 12, marginBottom: 16 }}>
+                      <Check style={{ width: 18, height: 18, color: "var(--teal)", flexShrink: 0 }} />
+                      <span style={{ fontSize: 14, color: "var(--ink-soft)" }}>{feature}</span>
+                    </div>
+                  ))}
+                </div>
+                <a href="#" className={tier.highlighted ? "btn-primary" : "btn-secondary"} style={{ width: "100%", padding: "15px 24px", fontSize: 14, fontWeight: 600, textAlign: "center", display: "block" }}>{tier.cta}</a>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
